@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Unusual - Letras Animadas</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    transition: background 0.5s, color 0.5s;
+  }
+  #lyrics {
+    max-width: 80%;
+    line-height: 1.5;
+  }
+  .red {
+    color: red;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div id="lyrics"></div>
+
+<script>
+const lyricsElement = document.getElementById("lyrics");
+
+// Letras da música
+const lyrics = [
+  "Unusual",
+  "They say strange fascination, infatuation",
+  "A lunatic",
+  "Call me what suits your taste, I just wanna taste",
+  "And I've always heard it's what's inside that counts",
+  "Cause my insides are red",
+  "And yours are too",
+  "And the red on my face",
+  "Is matching you",
+  "And goodness you're bleeding",
+  "What a wonderful feeling",
+  "You're down and you're pleading",
+  "My head is just reeling",
+  "The red means I love you",
+  "Tasting your blood means I love you",
+  "The red means I love you",
+  "The red means I love you"
+];
+
+// Timestamps aproximados em ms
+const times = [
+  0, 4000, 6000, 10000, 14000, 17000, 20000, 23000,
+  25000, 27000, 30000, 33000, 36000, 39000, 42000, 45000
+];
+
+// Define cor da fonte por linha (white ou black)
+const fontColors = [
+  "white",  "white", "white", "white", "white", "white", "white", "white", "white",
+  "white", "white", "white", "white", "white", "white", "white", "white"
+];
+
+let currentLine = 0;
+
+function showNextLine() {
+  if (currentLine >= lyrics.length) return;
+
+  let line = lyrics[currentLine];
+  line = line.replace(/red/gi, '<span class="red">red</span>');
+  lyricsElement.innerHTML = line;
+
+  // Define cor da fonte
+  const fontColor = fontColors[currentLine];
+  document.body.style.color = fontColor;
+
+  // Fundo sempre inverso da fonte
+  document.body.style.background = (fontColor === "white") ? "black" : "white";
+
+  currentLine++;
+
+  if (currentLine < times.length) {
+    const delay = times[currentLine] - times[currentLine - 1];
+    setTimeout(showNextLine, delay);
+  }
+}
+
+// Começa automaticamente
+showNextLine();
+</script>
+</body>
+</html>
